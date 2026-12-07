@@ -2,22 +2,67 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Emerson Morales Jr. — Desenvolvedor Full Stack</title>
     <meta
       name="description"
-      content="Emerson Morales Junior — desenvolvimento full stack. ConnectWork, sistemas web na Vercel e repositórios no GitHub."
+      content="Emerson Morales Junior, desenvolvedor full stack. Sites, lojas online e sistemas web com React e Node.js — veja os projetos no ar e fale comigo pelo WhatsApp."
     />
+    <meta name="author" content="Emerson Morales Junior" />
+    <meta name="theme-color" content="#0c0c0e" />
+    <link rel="canonical" href="https://emersondev.vercel.app/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Emerson Morales Jr. — Desenvolvedor Full Stack" />
+    <meta property="og:description" content="Sites, lojas online e sistemas web com React e Node.js. Veja os projetos no ar." />
+    <meta property="og:url" content="https://emersondev.vercel.app/" />
+    <meta property="og:image" content="https://emersondev.vercel.app/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <title>Emerson Morales Junior | Desenvolvedor Full Stack</title>
+    <link rel="preload" as="image" href="/foto.webp" type="image/webp" />
+
+    <script>
+      // Aplica o tema antes de pintar a tela (evita "piscar")
+      try {
+        var t = localStorage.getItem("tema");
+        if (t ? t === "escuro" : true) document.documentElement.classList.add("dark");
+      } catch (e) {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Emerson Morales Junior",
+        "jobTitle": "Desenvolvedor Full Stack",
+        "url": "https://emersondev.vercel.app/",
+        "sameAs": [
+          "https://github.com/emersonjrdev",
+          "https://www.linkedin.com/in/emerson-morales-junior-6469b8231/",
+          "https://www.instagram.com/emersxn.jr/"
+        ]
+      }
+    </script>
   </head>
-  <body class="bg-gray-50 text-gray-900 font-sans">
+  <body>
     <div id="root"></div>
+    <noscript>
+      <p style="font-family: system-ui; padding: 2rem; text-align: center">
+        Ative o JavaScript para ver o portfólio — ou fale comigo pelo WhatsApp: (11) 98067-3729.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
