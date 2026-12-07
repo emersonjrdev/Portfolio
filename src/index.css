@@ -2,633 +2,156 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Estilos base melhorados */
-html {
-  scroll-behavior: smooth;
+/* Paleta em RGB para permitir transparência no Tailwind (ex.: bg-accent/10) */
+:root {
+  --bg: 246 245 241;
+  --surface: 255 255 255;
+  --fg: 18 18 20;
+  --muted: 92 92 102;
+  --line: 18 18 20;
+  --accent: 196 68 8;
+  --accent-fg: 255 255 255;
+  color-scheme: light;
 }
 
-body {
-  @apply antialiased;
+.dark {
+  --bg: 12 12 14;
+  --surface: 22 22 26;
+  --fg: 237 237 238;
+  --muted: 156 156 166;
+  --line: 255 255 255;
+  --accent: 255 122 47;
+  --accent-fg: 16 10 6;
+  color-scheme: dark;
 }
 
-/* Focus styles para acessibilidade */
-button:focus,
-a:focus,
-input:focus,
-textarea:focus {
-  @apply outline-none ring-2 ring-teal-500 ring-offset-2;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    letter-spacing: -0.03em;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.25);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
 }
 
-/* Estilos do Slick Carousel */
-.slick-slider {
-  position: relative;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 20px 0;
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .label {
+    @apply font-mono text-xs uppercase tracking-[0.14em] text-muted;
+  }
+
+  .hairline {
+    border-color: rgb(var(--line) / 0.1);
+  }
+
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition duration-300 ease-out active:scale-[0.97];
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-accent-fg hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-12px_rgb(var(--accent)/0.8)];
+  }
+
+  .btn-ghost {
+    @apply btn border border-fg/15 text-fg hover:border-fg/40 hover:bg-fg/[0.04];
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-fg/10 px-3 py-1 font-mono text-[0.72rem] text-muted;
+  }
 }
 
-.slick-list {
-  margin: 0 -15px;
-  padding: 20px 0;
-  overflow: hidden;
+/* Grade sutil de fundo */
+.bg-grid {
+  background-image: linear-gradient(rgb(var(--line) / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--line) / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 20%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, black 20%, transparent 70%);
 }
 
-.slick-slide > div {
-  padding: 0 15px;
-  transition: all 0.3s ease;
-  outline: none;
+/* Faixa de tecnologias em movimento */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
-/* Dots de navegação */
-.slick-dots {
-  bottom: -10px !important;
+.marquee-track {
+  animation: marquee 40s linear infinite;
 }
 
-.slick-dots li {
-  margin: 0 4px !important;
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
 }
 
-.slick-dots li button:before {
-  color: #9ca3af !important;
-  opacity: 1 !important;
-  font-size: 10px !important;
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 rgb(34 197 94 / 0.6); }
+  70% { box-shadow: 0 0 0 8px rgb(34 197 94 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(34 197 94 / 0); }
 }
 
-.slick-dots li.slick-active button:before {
-  color: #3b82f6 !important;
-  font-size: 12px !important;
+.dot-online {
+  animation: pulse-dot 2s infinite;
 }
 
-/* Cards de projeto */
-.project-card {
-  background: white;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-  transition: all 0.3s ease;
-  height: 100%;
-  display: flex !important;
-  flex-direction: column;
-  border: 1px solid #e5e7eb;
-}
-
-.project-image-container {
-  position: relative;
-  padding-top: 56.25%;
-  overflow: hidden;
-  background: #f3f4f6;
-}
-
-.project-image {
+.skip-link {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  background: rgb(var(--accent));
+  color: rgb(var(--accent-fg));
+  font-weight: 600;
 }
 
-.project-content {
-  padding: 20px;
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
+.skip-link:focus {
+  top: 1rem;
 }
 
-.project-content h3 {
-  color: #111827;
-}
-
-.project-content p {
-  color: #6b7280;
-}
-
-.project-content a {
-  color: #3b82f6;
-}
-
-.tag {
-  background: #e5e7eb;
-  color: #4b5563;
-}
-
-/* Ajustes para o projeto mobile */
-.project-card[data-category="mobile"] .project-image-container {
-  padding-top: 100%;
-}
-
-.project-card[data-category="mobile"] .project-image {
-  object-fit: contain;
-  padding: 20px;
-  background-color: white;
-}
-
-/* Tema Escuro */
-.dark .project-card {
-  background: #1f2937;
-  border-color: #374151;
-}
-
-.dark .project-image-container {
-  background: #111827;
-}
-
-.dark .project-content h3 {
-  color: white;
-}
-
-.dark .project-content p {
-  color: #9ca3af;
-}
-
-.dark .project-content a {
-  color: #818cf8;
-}
-
-.dark .tag {
-  background: #374151;
-  color: #e5e7eb;
-}
-
-.dark .project-card[data-category="mobile"] .project-image {
-  background-color: #1f2937;
-}
-
-/* Responsividade */
-@media (max-width: 768px) {
-  .slick-slide > div {
-    padding: 0 10px;
-  }
-  
-  .slick-list {
-    margin: 0 -10px;
-  }
-  
-  .project-card[data-category="mobile"] .project-image-container {
-    padding-top: 120%;
-  }
-
-  /* Ajustes para componentes 3D em mobile */
-  .futuristic-grid {
-    background-size: 30px 30px;
-  }
-
-  /* Reduzir efeitos pesados em mobile */
-  .hologram-scan::before {
-    display: none;
-  }
-}
-
-/* Otimizações para telas muito pequenas */
-@media (max-width: 640px) {
-  .neon-text {
-    animation: none;
-    text-shadow: 0 0 10px rgba(20, 184, 166, 0.5);
-  }
-}
-
-/* Video Background */
-.video-container video,
-.video-container .react-player {
-  width: 100% !important;
-  height: auto !important;
-  min-height: 100%;
-  min-width: 100%;
-  object-fit: cover;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
-/* Transição suave entre temas */
-html.dark {
-  background-color: #111827;
-  color: #e5e7eb;
-}
-
-.dark body {
-  background-color: #111827;
-  transition: background-color 0.3s ease;
-}
-
-/* Adicione estas regras ao seu CSS global */
-.project-card[data-category="mobile"] .project-image-container {
-  padding-top: 100%; /* Faz o container ser quadrado */
-  background-color: #f8fafc; /* Fundo claro padrão */
-}
-
-.dark .project-card[data-category="mobile"] .project-image-container {
-  background-color: #1e293b; /* Fundo escuro */
-}
-
-.project-card[data-category="mobile"] .project-image {
-  object-fit: contain;
-  padding: 1.5rem; /* Espaçamento interno */
-  transform: scale(0.7); /* Reduz um pouco o tamanho */
-  transition: transform 0.3s ease;
-}
-
-.project-card[data-category="mobile"]:hover .project-image {
-  transform: scale(0.95); /* Efeito sutil no hover */
-}
-
-/* Efeitos de hover e foco */
-.glow-button {
-  position: relative;
-  overflow: hidden;
-}
-
-.glow-button::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: linear-gradient(
-    to bottom right,
-    rgba(255,255,255,0.3),
-    rgba(255,255,255,0)
-  );
-  transform: rotate(30deg);
-  transition: all 0.5s ease;
-}
-
-.glow-button:hover::before {
-  left: 100%;
-  top: 100%;
-}
-
-.neon-effect {
-  box-shadow: 0 0 10px rgba(59, 130, 246, 0.5),
-              0 0 20px rgba(59, 130, 246, 0.3),
-              0 0 30px rgba(59, 130, 246, 0.1);
-  transition: box-shadow 0.3s ease;
-}
-
-.dark .neon-effect {
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.7),
-              0 0 20px rgba(16, 185, 129, 0.5),
-              0 0 30px rgba(16, 185, 129, 0.3);
-}
-
-.social-icon {
-  transition: all 0.3s ease;
-  transform: translateY(0);
-}
-
-.social-icon:hover {
-  transform: translateY(-5px) scale(1.1);
-  filter: drop-shadow(0 5px 10px rgba(251, 191, 36, 0.3));
-}
-
-.glass-card {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
-}
-
-.dark .glass-card {
-  background: rgba(15, 23, 42, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-/* Melhorias de acessibilidade para modo escuro */
 @media (prefers-reduced-motion: reduce) {
-  * {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }
 
-/* High contrast mode */
-.high-contrast {
-  --tw-bg-opacity: 1;
-  background-color: rgba(0, 0, 0, var(--tw-bg-opacity)) !important;
-  color: rgba(255, 255, 255, var(--tw-text-opacity)) !important;
-}
-
-.high-contrast .text-gray-700 {
-  color: rgba(255, 255, 255, var(--tw-text-opacity)) !important;
-}
-
-.high-contrast .bg-white {
-  background-color: rgba(0, 0, 0, var(--tw-bg-opacity)) !important;
-}
-
-/* Print styles */
 @media print {
-  body {
-    background: white;
-    color: black;
-  }
-  
+  header,
   .no-print {
     display: none !important;
   }
-  
-  a::after {
-    content: " (" attr(href) ")";
-    font-size: 0.8em;
-    font-weight: normal;
-  }
-}
-
-/* Animações de gradiente */
-@keyframes gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.animate-gradient {
-  animation: gradient 3s ease infinite;
-  background-size: 200% auto;
-}
-
-@keyframes gradient-xy {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-.animate-gradient-xy {
-  animation: gradient-xy 15s ease infinite;
-  background-size: 200% 200%;
-}
-
-/* Efeitos de glassmorphism melhorados */
-.glass-effect {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-}
-
-.dark .glass-effect {
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* Efeito de brilho animado */
-@keyframes shimmer {
-  0% {
-    background-position: -1000px 0;
-  }
-  100% {
-    background-position: 1000px 0;
-  }
-}
-
-.shimmer {
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
-  );
-  background-size: 1000px 100%;
-  animation: shimmer 2s infinite;
-}
-
-/* Melhorias de scroll suave */
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
-}
-
-/* Efeitos de hover melhorados */
-.hover-lift {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.hover-lift:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-}
-
-/* Efeitos mágicos */
-@keyframes neon-glow {
-  0%, 100% {
-    text-shadow: 
-      0 0 5px rgba(234, 179, 8, 0.5),
-      0 0 10px rgba(245, 158, 11, 0.5),
-      0 0 15px rgba(234, 179, 8, 0.5),
-      0 0 20px rgba(245, 158, 11, 0.5);
-  }
-  50% {
-    text-shadow: 
-      0 0 10px rgba(234, 179, 8, 0.8),
-      0 0 20px rgba(245, 158, 11, 0.8),
-      0 0 30px rgba(234, 179, 8, 0.8),
-      0 0 40px rgba(245, 158, 11, 0.8);
-  }
-}
-
-.neon-text {
-  animation: neon-glow 2s ease-in-out infinite;
-}
-
-/* Efeito de scan holográfico */
-@keyframes hologram-scan {
-  0% {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(100%);
-    opacity: 0;
-  }
-}
-
-.hologram-scan {
-  position: relative;
-  overflow: hidden;
-}
-
-.hologram-scan::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    rgba(20, 184, 166, 0.8),
-    transparent
-  );
-  animation: hologram-scan 3s linear infinite;
-  z-index: 10;
-}
-
-/* Efeito de glitch */
-@keyframes glitch {
-  0% {
-    transform: translate(0);
-  }
-  20% {
-    transform: translate(-2px, 2px);
-  }
-  40% {
-    transform: translate(-2px, -2px);
-  }
-  60% {
-    transform: translate(2px, 2px);
-  }
-  80% {
-    transform: translate(2px, -2px);
-  }
-  100% {
-    transform: translate(0);
-  }
-}
-
-.glitch-effect {
-  animation: glitch 0.3s infinite;
-}
-
-/* Grid futurista */
-.futuristic-grid {
-  background-image: 
-    linear-gradient(rgba(20, 184, 166, 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(20, 184, 166, 0.1) 1px, transparent 1px);
-  background-size: 50px 50px;
-}
-
-/* Efeito de partículas de energia */
-@keyframes energy-pulse {
-  0%, 100% {
-    opacity: 0.3;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.1);
-  }
-}
-
-.energy-pulse {
-  animation: energy-pulse 2s ease-in-out infinite;
-}
-
-/* Perspectiva 3D */
-.perspective-1000 {
-  perspective: 1000px;
-}
-
-/* Efeito de matrix rain (opcional) */
-@keyframes matrix-rain {
-  0% {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(100vh);
-    opacity: 0;
-  }
-}
-
-/* Scrollbar futurista */
-::-webkit-scrollbar {
-  width: 12px;
-}
-
-::-webkit-scrollbar-track {
-  background: #0a0a0a;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #14b8a6, #10b981);
-  border-radius: 6px;
-  border: 2px solid #0a0a0a;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #10b981, #059669);
-}
-
-/* Melhorias de performance */
-* {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Efeito de loading futurista */
-@keyframes loading-dots {
-  0%, 20% {
-    opacity: 0;
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-.loading-dot {
-  animation: loading-dots 1.4s infinite;
-}
-
-.loading-dot:nth-child(2) {
-  animation-delay: 0.2s;
-}
-
-.loading-dot:nth-child(3) {
-  animation-delay: 0.4s;
-}
-
-/* Animações de entrada */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.fade-in-up {
-  animation: fadeInUp 0.6s ease-out;
-}
-
-/* Efeito de partículas melhorado */
-.particles-container {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
 }
